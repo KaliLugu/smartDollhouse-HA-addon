@@ -1,0 +1,9 @@
+# Pour la faire tourner sur une autre VM du serveur, à la place de l'add-on :
+#   docker compose up -d --build
+# puis ouvrir http://IP-DE-LA-VM:8080
+services:
+  maison:
+    build: ./smartdollhouse
+    ports:
+      - "8080:8099"
+    restart: unless-stopped

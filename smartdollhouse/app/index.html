@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maison connectée</title>
+<meta name="description" content="Maquette 3D de la maison reliée à Home Assistant : touche un objet pour piloter les appareils liés.">
+<meta name="theme-color" content="#1f6feb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>Maison</h1>
+    <div class="status" id="status" data-status="idle"><i aria-hidden="true"></i><span>Hors ligne</span></div>
+    <div class="seg" id="mode" role="group" aria-label="Mode">
+      <button type="button" data-mode="use" aria-pressed="true">Piloter</button>
+      <button type="button" data-mode="link" aria-pressed="false">Lier</button>
+    </div>
+    <button type="button" class="icon-btn" id="settingsBtn" aria-label="Réglages" title="Réglages">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4L10.7 6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+  </header>
+  <main class="stage" id="stage">
+    <canvas id="c"></canvas>
+    <div class="pins" id="pins"></div>
+    <p class="hint">Glisse pour tourner · pince ou molette pour zoomer · touche un objet</p>
+  </main>
+  <nav class="rooms" id="rooms" aria-label="Pièces"></nav>
+  <aside class="sheet" id="sheet" hidden></aside>
+</div>
+
+<dialog id="settings">
+  <form method="dialog" class="panel">
+    <header><div><small>Réglages</small><h2>Home Assistant</h2></div><button type="button" class="close" id="s-close" aria-label="Fermer">✕</button></header>
+    <label class="row field"><span class="lab">Adresse</span><input type="url" id="s-url" placeholder="http://192.168.1.55:8123"></label>
+    <label class="row field"><span class="lab">Jeton longue durée (optionnel)</span><input type="password" id="s-token" autocomplete="off"></label>
+    <label class="row check"><input type="checkbox" id="s-demo"> Mode démo (appareils fictifs)</label>
+    <div class="actions">
+      <button class="btn primary" id="s-save">Enregistrer et reconnecter</button>
+      <button class="btn" id="s-login">Se connecter avec mon compte HA</button>
+      <button class="btn ghost" id="s-logout">Se déconnecter</button>
+    </div>
+    <h3>Liaisons</h3>
+    <p class="muted small">Elles sont enregistrées dans ton compte Home Assistant. Tu peux aussi les copier pour les sauvegarder, ou en coller pour les restaurer.</p>
+    <textarea id="s-json" rows="6" spellcheck="false" aria-label="Liaisons au format JSON"></textarea>
+    <div class="actions">
+      <button class="btn" id="s-copy">Copier</button>
+      <button class="btn" id="s-import">Importer le texte collé</button>
+      <span id="s-msg" class="muted small" role="status"></span>
+    </div>
+  </form>
+</dialog>
+
+<!-- three.js r128 (UMD) et ses contrôles d'orbite ; le reste est en modules -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

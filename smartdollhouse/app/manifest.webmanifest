@@ -1,0 +1,14 @@
+{
+  "name": "Maison connectée",
+  "short_name": "Maison",
+  "description": "Maquette 3D de la maison reliée à Home Assistant.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12161b",
+  "theme_color": "#1f6feb",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
