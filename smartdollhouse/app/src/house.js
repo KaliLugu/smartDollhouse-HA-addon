@@ -49,6 +49,10 @@ export const DEVICES = [
 ];
 
 export function buildHouse(THREE, scene) {
+  // Miroir en x : depuis l'entrée, le mur du lit (x = 0) est à gauche.
+  const root = new THREE.Group();
+  root.scale.x = -1;
+  root.position.set(W / 2, 0, -D / 2);
   scene.add(root);
 
   const matCache = {};

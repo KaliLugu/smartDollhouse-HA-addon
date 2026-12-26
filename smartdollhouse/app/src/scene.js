@@ -9,6 +9,8 @@ export function createScene(stage, canvas, overlay) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
+  const bg = () => { scene.background = new THREE.Color(getComputedStyle(stage).backgroundColor && getComputedStyle(stage).backgroundColor !== "rgba(0, 0, 0, 0)" ? getComputedStyle(stage).backgroundColor : "#e3e8ee"); };
+  bg(); matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", bg);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 60);
   const controls = new THREE.OrbitControls(camera, canvas);
   controls.enableDamping = true;

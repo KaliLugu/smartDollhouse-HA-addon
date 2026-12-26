@@ -155,3 +155,5 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
   .hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .switch span { transition: none; } }
+.close, .unlink, .btn.icon { display: inline-grid; place-items: center; }
+.ico svg { display: block; }

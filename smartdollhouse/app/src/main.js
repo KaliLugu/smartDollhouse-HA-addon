@@ -3,7 +3,7 @@ import { createScene } from "./scene.js";
 import { settings, getAuth, startLogin, logout, HAClient } from "./ha.js";
 import { MockClient } from "./mock.js";
 import { LinkStore } from "./store.js";
-import { h, entityCard, isOn, iconOf } from "./controls.js";
+import { h, entityCard, isOn, iconOf, svgIcon } from "./controls.js";
 
 const ROOMS = { maison: "Maison", chambre: "Chambre", couloir: "Couloir" };
 const $ = id => document.getElementById(id);
@@ -100,7 +100,7 @@ function updatePins() {
 
 // ---------- Panneau ----------
 function closeBtn(onclick) {
-  return h("button", { type: "button", class: "close", "aria-label": "Fermer", onclick }, "✕");
+  return h("button", { type: "button", class: "close", "aria-label": "Fermer", onclick }, svgIcon("x", 18));
 }
 
 function renderSheet() {

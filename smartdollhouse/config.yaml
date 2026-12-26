@@ -1,5 +1,5 @@
 name: Maison connectée
-version: "0.1.0"
+version: "0.1.2"
 slug: smartdollhouse
 description: Maquette 3D de la maison reliée à Home Assistant
 url: https://github.com/kalilugu/smartdollhouse-ha-addon
