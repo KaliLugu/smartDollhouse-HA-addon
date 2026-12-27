@@ -26,6 +26,8 @@ jobs:
           java-version: 21
       - run: npm install
       - run: npm run android
+      - name: Autoriser http:// et ws:// vers Home Assistant sur le réseau local
+        run: sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml && grep -n usesCleartextTraffic android/app/src/main/AndroidManifest.xml
       - name: Compiler l'APK
         working-directory: mobile/android
         run: ./gradlew assembleDebug
