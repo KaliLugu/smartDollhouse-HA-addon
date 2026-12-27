@@ -1,4 +1,4 @@
-# Maison connectée — dépôt d'add-on Home Assistant
+# SmartDollHome — dépôt d'add-on Home Assistant
 
 Maquette 3D de la maison reliée à Home Assistant, en add-on : elle s'ouvre dans la barre latérale
 et utilise ta session Home Assistant (aussi dans l'app mobile).
@@ -7,7 +7,7 @@ et utilise ta session Home Assistant (aussi dans l'app mobile).
 
 1. Paramètres › Modules complémentaires › Boutique des modules complémentaires.
 2. Menu ⋮ en haut à droite › Dépôts › ajoute l'adresse de ce dépôt GitHub.
-3. Ouvre « Maison connectée » dans la boutique › Installer › Démarrer.
+3. Ouvre « SmartDollHome » dans la boutique › Installer › Démarrer.
 4. Active « Afficher dans la barre latérale ».
 
 ## Ou sur une autre machine (Docker)

@@ -1,4 +1,4 @@
-# Maison connectée
+# SmartDollHome
 
 Après l'installation, active « Afficher dans la barre latérale » puis ouvre **Maison**.
 L'app utilise ta session Home Assistant : rien à configurer.

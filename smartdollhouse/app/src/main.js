@@ -256,6 +256,9 @@ function setMode(m) {
 }
 document.querySelectorAll("#mode button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
+const NATIVE = !!window.Capacitor?.isNativePlatform?.();
+if (NATIVE) document.getElementById("s-login")?.setAttribute("hidden", "");
+
 function renderWelcome(cfg, error) {
   sheet.hidden = false;
   const token = h("input", { type: "password", id: "w-token", placeholder: "Jeton d'accès longue durée", autocomplete: "off", "aria-label": "Jeton d'accès longue durée" });
@@ -265,8 +268,8 @@ function renderWelcome(cfg, error) {
     error ? h("p", { class: "error" }, error) : null,
     h("p", {}, "La maquette fonctionne déjà : tourne autour, touche les pièces. Connecte ton Home Assistant pour piloter tes appareils depuis les objets."),
     h("label", { class: "row field" }, h("span", { class: "lab" }, "Adresse"), url),
-    h("button", { type: "button", class: "btn primary wide", onclick: () => { settings.save({ ...cfg, hassUrl: url.value.replace(/\/$/, ""), demo: false }); startLogin(url.value.replace(/\/$/, "")); } }, "Se connecter avec mon compte Home Assistant"),
-    h("details", { class: "area" }, h("summary", {}, "Ou avec un jeton d'accès longue durée"),
+    NATIVE ? null : h("button", { type: "button", class: "btn primary wide", onclick: () => { settings.save({ ...cfg, hassUrl: url.value.replace(/\/$/, ""), demo: false }); startLogin(url.value.replace(/\/$/, "")); } }, "Se connecter avec mon compte Home Assistant"),
+    h("details", { class: "area", open: NATIVE }, h("summary", {}, NATIVE ? "Jeton d'accès longue durée" : "Ou avec un jeton d'accès longue durée"),
       h("p", { class: "muted small" }, "Dans Home Assistant : ton profil › Sécurité › Jetons d'accès longue durée › Créer un jeton."),
       token,
       h("button", { type: "button", class: "btn wide", onclick: () => { settings.save({ ...cfg, hassUrl: url.value.replace(/\/$/, ""), token: token.value.trim(), demo: false }); location.reload(); } }, "Utiliser ce jeton")),
@@ -313,6 +316,6 @@ addEventListener("keydown", e => {
   if (e.key === "Escape" && !dlg.open && ui.object) { ui.object = null; sc.select(null); renderSheet(); updatePins(); }
 });
 
-if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!NATIVE && "serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 boot();
